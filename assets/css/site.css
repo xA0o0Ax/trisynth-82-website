@@ -234,7 +234,7 @@ h3{font-family:var(--disp);font-weight:600;font-size:1.22rem;line-height:1.25;ma
   transition:width 1.1s cubic-bezier(.22,1,.36,1);
 }
 .g-row.in .g-bar{width:var(--w)}
-.g-bar.done{background:#0F8A7E;color:#FFFFFF}
+.g-bar.done{background:#1F7A3D;color:#FFFFFF}
 .g-bar.gate{background:var(--orange);color:#FFFFFF}
 
 /* ---- vision ---- */
