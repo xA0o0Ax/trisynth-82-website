@@ -27,7 +27,7 @@ function initBackground() {
   renderer.setSize(innerWidth, innerHeight);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x061320, 0.035);
+  scene.fog = new THREE.FogExp2(0xffffff, 0.035);
   const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 120);
   camera.position.z = 18;
 
@@ -44,14 +44,14 @@ function initBackground() {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const mat = new THREE.PointsMaterial({
-    color: 0x6FA3B8, size: 0.075, transparent: true, opacity: 0.55, sizeAttenuation: true
+    color: 0x44545F, size: 0.075, transparent: true, opacity: 0.38, sizeAttenuation: true
   });
   const field = new THREE.Points(geo, mat);
   scene.add(field);
 
   // faint background DNA double helix
   const helix = new THREE.Group();
-  const strandMat = new THREE.MeshBasicMaterial({ color: COLORS.dna, transparent: true, opacity: 0.12 });
+  const strandMat = new THREE.MeshBasicMaterial({ color: 0x0F8A7E, transparent: true, opacity: 0.16 });
   for (let s = 0; s < 2; s++) {
     const pts = [];
     for (let t = 0; t <= 220; t++) {
@@ -123,7 +123,7 @@ function initMolecule() {
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   let camDist = 12;
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.78));
   const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(5, 7, 8); scene.add(key);
   const rim = new THREE.DirectionalLight(0x4FC3B4, 0.9); rim.position.set(-7, -3, -6); scene.add(rim);
   const warm = new THREE.PointLight(0xE0A868, 0.7, 30); warm.position.set(6, -4, 5); scene.add(warm);

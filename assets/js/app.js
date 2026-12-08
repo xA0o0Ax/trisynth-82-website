@@ -107,7 +107,7 @@
     }
 
     // axes
-    ctx.strokeStyle = 'rgba(169,194,204,.22)';
+    ctx.strokeStyle = 'rgba(0,0,0,.22)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(PAD, H - PAD); ctx.lineTo(W - PAD, H - PAD);
@@ -116,15 +116,15 @@
 
     // gene-length marker
     var gx = PAD + (300 / 300) * (W - PAD * 2);
-    ctx.strokeStyle = 'rgba(224,168,104,.4)';
+    ctx.strokeStyle = 'rgba(181,119,43,.45)';
     ctx.setLineDash([3, 4]);
     ctx.beginPath(); ctx.moveTo(gx, PAD); ctx.lineTo(gx, H - PAD); ctx.stroke();
     ctx.setLineDash([]);
 
-    curve(0.995, '#4FC3B4');
-    curve(0.990, '#E0A868', [5, 4]);
+    curve(0.995, '#0F8A7E');
+    curve(0.990, '#B5772B', [5, 4]);
 
-    ctx.fillStyle = 'rgba(169,194,204,.65)';
+    ctx.fillStyle = 'rgba(0,0,0,.6)';
     ctx.font = '11px "JetBrains Mono", monospace';
     ctx.fillText('0', PAD - 4, H - 10);
     ctx.fillText('300 nt', W - PAD - 36, H - 10);
@@ -132,8 +132,8 @@
     ctx.translate(11, H / 2 + 26); ctx.rotate(-Math.PI / 2);
     ctx.fillText('full-length yield', 0, 0);
     ctx.restore();
-    ctx.fillStyle = '#4FC3B4'; ctx.fillText('99.5%/step', W - 108, 30);
-    ctx.fillStyle = '#E0A868'; ctx.fillText('99.0%/step', W - 108, 46);
+    ctx.fillStyle = '#0F8A7E'; ctx.fillText('99.5%/step', W - 108, 30);
+    ctx.fillStyle = '#B5772B'; ctx.fillText('99.0%/step', W - 108, 46);
   })();
 
   /* ---------------------------------------------------------
@@ -273,20 +273,20 @@
       ctx.clearRect(0, 0, W, H);
 
       // channel walls
-      ctx.strokeStyle = 'rgba(169,194,204,.3)';
+      ctx.strokeStyle = 'rgba(0,0,0,.28)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(CX0, TOP); ctx.lineTo(CX1, TOP);
       ctx.moveTo(CX0, BOT); ctx.lineTo(CX1, BOT);
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(169,194,204,.55)';
+      ctx.fillStyle = 'rgba(0,0,0,.55)';
       ctx.font = '12px "JetBrains Mono", monospace';
       ctx.fillText('MICROFLUIDIC SYNTHESIS CHANNEL', CX0, TOP - 22);
       ctx.fillText('flow →', CX1 - 54, BOT + 26);
 
       // growing DNA strand
-      ctx.strokeStyle = 'rgba(79,195,180,.75)';
+      ctx.strokeStyle = 'rgba(15,138,126,.9)';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       var endX = Math.min(CX0 + 150, CX0 + 16 + bases * 2.2);
@@ -305,30 +305,30 @@
         ctx.beginPath(); ctx.moveTo(ex - 24, ey); ctx.lineTo(ex - 44, ey); ctx.stroke();
         ctx.fillStyle = '#4FC3B4';
         ctx.beginPath(); ctx.arc(ex - 60, ey, 17, 0, 6.3); ctx.fill();
-        ctx.fillStyle = 'rgba(169,194,204,.75)';
+        ctx.fillStyle = 'rgba(0,0,0,.65)';
         ctx.font = '11px "JetBrains Mono", monospace';
         ctx.fillText('mPPase · TdT', ex - 80, ey - 36);
       } else {
         ctx.fillStyle = '#3E8FC4';
         ctx.beginPath(); ctx.arc(ex, ey, 24, 0, 6.3); ctx.fill();
-        ctx.fillStyle = 'rgba(169,194,204,.75)';
+        ctx.fillStyle = 'rgba(0,0,0,.65)';
         ctx.font = '11px "JetBrains Mono", monospace';
         ctx.fillText('TdT', ex - 12, ey - 36);
       }
 
       // precipitate
-      ctx.fillStyle = 'rgba(224,168,104,.85)';
+      ctx.fillStyle = 'rgba(181,119,43,.9)';
       crystals.forEach(function (k) { ctx.fillRect(k.x - k.s / 2, k.y - k.s / 2, k.s, k.s); });
 
       // pyrophosphate
       ppi.forEach(function (p) {
         var a = mode === 'fused' ? Math.max(0, 1 - p.life / 0.45) : 1;
-        ctx.fillStyle = 'rgba(242,193,133,' + (0.45 + a * 0.5) + ')';
+        ctx.fillStyle = 'rgba(201,134,38,' + (0.4 + a * 0.55) + ')';
         ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 6.3); ctx.fill();
       });
 
       if (!running) {
-        ctx.fillStyle = 'rgba(181,64,48,.9)';
+        ctx.fillStyle = 'rgba(168,38,22,.95)';
         ctx.font = '600 20px "Space Grotesk", sans-serif';
         ctx.fillText('CHANNEL FOULED — SYNTHESIS STALLED', CX0 + 250, TOP - 48);
       }
@@ -345,7 +345,7 @@
       if (elBases) elBases.textContent = Math.floor(bases);
       if (elState) {
         elState.textContent = running ? (mode === 'fused' ? 'clear' : 'loading') : 'fouled';
-        elState.style.color = running ? (mode === 'fused' ? '#4FC3B4' : '#E0A868') : '#D4604C';
+        elState.style.color = running ? (mode === 'fused' ? '#0F8A7E' : '#B5772B') : '#A82616';
       }
     }
     requestAnimationFrame(loop);
@@ -362,7 +362,7 @@
       if (!e.isIntersecting) return;
       var i = secs.indexOf(e.target);
       if (i < 0) return;
-      links.forEach(function (l, j) { l.style.color = (j === i) ? '#4FC3B4' : ''; });
+      links.forEach(function (l, j) { l.style.color = (j === i) ? '#E8681C' : ''; });
     });
   }, { threshold: 0.35 });
 
