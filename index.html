@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriSynth-82 — Writing DNA Without Growing It</title>
+<meta name="description" content="A trifunctional biocatalyst that collapses three failure modes of enzymatic DNA synthesis into one engineered molecule. HTBAA 2026 final project.">
+<meta property="og:title" content="TriSynth-82 — Writing DNA Without Growing It">
+<meta property="og:description" content="One chain. Three functions. Rigidly spaced. A design proposal for solid-phase enzymatic DNA synthesis.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='28' cy='50' r='16' fill='%234FC3B4'/><circle cx='64' cy='50' r='22' fill='%232A6F9E'/><rect x='42' y='46' width='10' height='8' fill='%23A9C2CC'/></svg>">
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div id="loader"><div class="spinner"></div><p>Assembling the molecule…</p></div>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="dot"></span>TriSynth-82</a>
+  <nav>
+    <a href="#problem">Problem</a>
+    <a href="#molecule">Molecule</a>
+    <a href="#insight">Insight</a>
+    <a href="#numbers">Evidence</a>
+    <a href="#vision">Vision</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow reveal">HTBAA 2026 · FINAL PROJECT</p>
+    <h1 class="reveal">TriSynth&#8209;82</h1>
+    <p class="lede reveal">Writing DNA without growing it.</p>
+    <p class="hero-sub reveal">A rigidly linked, trifunctional pyrophosphatase–TdT biocatalyst for solid&#8209;phase enzymatic DNA synthesis — one molecule built to do three jobs that currently take three machines, three reagents, and six to ten weeks.</p>
+    <div class="hero-cta reveal">
+      <a class="btn" href="#problem">See why it matters</a>
+      <a class="btn ghost" href="#molecule">Explore the molecule</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span></span>scroll</div>
+</section>
+
+<!-- ============ THE WAIT ============ -->
+<section id="problem" class="band">
+  <div class="wrap narrow">
+    <p class="eyebrow reveal">THE WAIT</p>
+    <h2 class="reveal">A tumor can be sequenced in days.<br>Its DNA template takes weeks.</h2>
+    <p class="body reveal">That gap is not a biology problem. It is an industrial one. A personalized cancer vaccine can be designed almost as fast as the patient's tumor can be read — and then it waits, because the DNA it is built from still has to be grown inside a bacterium, one fermentation batch at a time.</p>
+    <p class="body reveal">The tumor does not wait.</p>
+
+    <div class="race reveal">
+      <div class="race-row">
+        <div class="race-label">Design the vaccine<span>from patient sequence</span></div>
+        <div class="race-track"><div class="race-bar fast" data-width="4"><span>days</span></div></div>
+      </div>
+      <div class="race-row">
+        <div class="race-label">Manufacture the DNA<span>plasmid fermentation route</span></div>
+        <div class="race-track"><div class="race-bar slow" data-width="100"><span>6–10 weeks</span></div></div>
+      </div>
+      <div class="race-row">
+        <div class="race-label">Manufacture the DNA<span>enzymatic route, proposed</span></div>
+        <div class="race-track"><div class="race-bar goal" data-width="3"><span>hours</span></div></div>
+      </div>
+    </div>
+    <p class="caption reveal">The bottleneck is a fermentation step inherited from an era when the only way to copy DNA was to grow a bacterium that would copy it for you.</p>
+  </div>
+</section>
+
+<!-- ============ THREE BOTTLENECKS ============ -->
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow reveal">WHY IT HASN'T BEEN SOLVED</p>
+    <h2 class="reveal">Three bottlenecks, not one</h2>
+    <p class="body reveal" style="max-width:62ch">Each has a mature field trying to fix it in isolation. That is precisely why none of them has moved: the three failures are coupled, and solving any one of them alone leaves the other two intact.</p>
+    <div class="cards">
+      <article class="card reveal">
+        <p class="tag">CHEMICAL</p>
+        <h3>Yield decays, so genes stay out of reach</h3>
+        <p>Phosphoramidite chemistry loses a little at every step. At 99.0–99.5% per coupling, error-free synthesis dies out near 150–200 nucleotides — an order of magnitude short of a gene — and it runs on acetonitrile, pyridine and toluene to get even that far.</p>
+        <div class="decay"><canvas class="decay-canvas" width="520" height="150"></canvas></div>
+      </article>
+      <article class="card reveal">
+        <p class="tag">BIOLOGICAL</p>
+        <h3>So we still grow DNA in bacteria</h3>
+        <p>Because chemistry cannot build a whole gene, mRNA manufacture falls back on plasmid DNA fermented in <em>E. coli</em>: clone it, sequence-verify it, bank it, ferment it, then strip out the endotoxin the bacterium leaves behind. Six to ten weeks, every batch.</p>
+        <div class="steps-mini">
+          <span>clone</span><span>verify</span><span>bank</span><span>ferment</span><span>purify</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <p class="tag">ENZYMATIC</p>
+        <h3>And the clean alternative poisons itself</h3>
+        <p>Enzymatic synthesis should fix both. It doesn't, yet — because every base added releases pyrophosphate, which precipitates as insoluble Mg<sub>2</sub>P<sub>2</sub>O<sub>7</sub>, fouls the channel, and drives the reaction backwards. Meanwhile the enzyme denatures and washes off its support.</p>
+        <p class="pull">This third one is the interesting failure. Everyone treats it as plumbing. It is protein design.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE MOLECULE ============ -->
+<section id="molecule" class="band molecule-band">
+  <div class="wrap">
+    <p class="eyebrow reveal">THE PROPOSAL</p>
+    <h2 class="reveal">One chain. Three functions. Rigidly spaced.</h2>
+    <p class="body reveal" style="max-width:64ch">Three failure modes the field treats as three separate process problems, addressed here as one protein-design problem. Rotate it. Select a domain to see what it does and why it sits where it does.</p>
+
+    <div class="viewer reveal">
+      <div class="viewer-stage">
+        <canvas id="mol"></canvas>
+        <p class="viewer-hint">drag to rotate · scroll to zoom</p>
+      </div>
+      <div class="viewer-side">
+        <div class="domain-picks">
+          <button class="pick active" data-domain="ppase"><span class="sw" style="background:#4FC3B4"></span>mPPase</button>
+          <button class="pick" data-domain="linker"><span class="sw" style="background:#9FBCCB"></span><span>(EAAAK)<sub>3</sub></span></button>
+          <button class="pick" data-domain="tdt"><span class="sw" style="background:#3E8FC4"></span>TdT core</button>
+          <button class="pick" data-domain="tag"><span class="sw" style="background:#E0A868"></span>SpyTag003</button>
+        </div>
+        <div id="domain-info">
+          <p class="d-mass">~24 kDa</p>
+          <h3 class="d-name">Monomeric pyrophosphatase</h3>
+          <p class="d-body">An engineered monomeric Family II inorganic pyrophosphatase. It destroys pyrophosphate at the active site that generates it, instead of waiting for the molecule to diffuse away and precipitate somewhere it will do damage.</p>
+          <p class="d-why"><strong>Why fused, not added:</strong> free pyrophosphatase in the buffer is a second reagent to source, qualify and release — and it does not concentrate where the pyrophosphate actually appears.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE INSIGHT ============ -->
+<section id="insight" class="band alt">
+  <div class="wrap narrow">
+    <p class="eyebrow reveal">THE INSIGHT</p>
+    <h2 class="reveal">Distance is the whole design</h2>
+    <p class="body reveal">Pyrophosphate has to be destroyed before it travels. Fuse the two enzymes too loosely and the domains collapse onto each other, shadowing both active sites. Fuse them too far apart and the pyrophosphate escapes before it is cleared. The <strong>(EAAAK)<sub>3</sub></strong> linker is a rigid α-helix, not a flexible tether — which makes 25–30&nbsp;Å a number you can design to, rather than an average you hope for.</p>
+
+    <div class="sim reveal">
+      <div class="sim-controls">
+        <button class="simbtn active" data-mode="free">Free enzyme in solution</button>
+        <button class="simbtn" data-mode="fused">TriSynth&#8209;82 fusion</button>
+      </div>
+      <canvas id="sim" width="1200" height="380"></canvas>
+      <div class="sim-readout">
+        <div><span class="sim-num" id="sim-ppi">0</span><span class="sim-cap">PPi in channel</span></div>
+        <div><span class="sim-num" id="sim-bases">0</span><span class="sim-cap">bases written</span></div>
+        <div><span class="sim-num" id="sim-state">running</span><span class="sim-cap">channel status</span></div>
+      </div>
+      <p class="caption">An illustration of the mechanism, not simulated kinetics. In the free-enzyme case pyrophosphate accumulates faster than it is cleared, precipitates, and fouls the channel; in the fused case it is hydrolyzed at the point of release.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section id="numbers" class="band">
+  <div class="wrap">
+    <p class="eyebrow reveal">WHAT IS ACTUALLY ESTABLISHED</p>
+    <h2 class="reveal">The honest state of the evidence</h2>
+    <p class="body reveal" style="max-width:64ch">One thing here has been done. The rest is designed, specified, and waiting on a bench. The site says which is which, because a proposal that blurs the line is not worth reading.</p>
+
+    <div class="stat-grid">
+      <div class="stat done reveal">
+        <p class="st-lab">COMPLETED</p>
+        <p class="st-num" data-count="0.89" data-dec="2">0.00</p>
+        <p class="st-cap">Codon Adaptation Index after optimizing the 2.2 kb chimeric ORF for the <em>E.&nbsp;coli</em> tRNA pool, up from 0.62. Above ~0.8 is conventionally well adapted.</p>
+      </div>
+      <div class="stat done reveal">
+        <p class="st-lab">COMPLETED</p>
+        <p class="st-num" data-count="0" data-suffix=" matches">0</p>
+        <p class="st-cap">Full-length hits in GenBank. The domains are &gt;98% identical to their parents; the chimera itself is non-natural. Biosecurity screen returned CLEAR at BSL-1.</p>
+      </div>
+      <div class="stat spec reveal">
+        <p class="st-lab">SPECIFICATION</p>
+        <p class="st-num" data-count="81942.1" data-dec="1" data-suffix=" Da">0</p>
+        <p class="st-cap">Theoretical intact mass computed from the construct sequence. Lot release holds the observed mass within 5&nbsp;ppm of it — arithmetic, not a measurement.</p>
+      </div>
+      <div class="stat proj reveal">
+        <p class="st-lab">PROJECTION</p>
+        <p class="st-num" data-count="49.0" data-dec="1" data-suffix="%">0</p>
+        <p class="st-cap">Cumulative downstream yield across lysis, IMAC capture, anion-exchange polish and UF/DF — 70.8&nbsp;g of target in the lysate down to 34.7&nbsp;g formulated.</p>
+      </div>
+      <div class="stat proj reveal">
+        <p class="st-lab">PROJECTION</p>
+        <p class="st-num" data-count="139" data-suffix="%">0</p>
+        <p class="st-cap">Of projected annual global clinical demand, from a single 50&nbsp;L campaign. Demand sized at 25.0&nbsp;g per year, covering 25,000 patients.</p>
+      </div>
+      <div class="stat proj reveal">
+        <p class="st-lab">PROJECTION</p>
+        <p class="st-num" data-count="4" data-prefix="&lt; " data-suffix=" wk">0</p>
+        <p class="st-cap">Per manufacturing campaign — three days upstream, three down, two for fill-finish, then roughly fourteen days to lot release.</p>
+      </div>
+    </div>
+
+    <div class="honesty reveal">
+      <h3>What would prove this wrong</h3>
+      <p>The design stands or falls on one experiment. If the fused mPPase and TdT domains do not both retain activity when joined — measured against the unfused parent domains assayed in parallel — no amount of downstream process work recovers it. That assay sits at week 11 of the plan. If it fails, the linker gets rebuilt as (EAAAK)<sub>4</sub> to test distance, or (Gly<sub>4</sub>Ser)<sub>3</sub> to test rigidity, separating the two variables.</p>
+      <p class="muted">No protein has been expressed. No enzymatic activity has been measured. Everything marked <em>projection</em> is a first-principles estimate built from typical published recoveries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow reveal">THE PLAN</p>
+    <h2 class="reveal">Fourteen weeks from sequence to assayed enzyme</h2>
+    <div class="gantt">
+      <div class="g-row reveal"><div class="g-name">In silico design &amp; safety screen<span>Kernel · BLAST · biosecurity</span></div><div class="g-track"><div class="g-bar done" style="--l:0%;--w:14.3%">COMPLETE</div></div></div>
+      <div class="g-row reveal"><div class="g-name">Clonal gene synthesis<span>Twist / IDT, verified in pET-28a(+)</span></div><div class="g-track"><div class="g-bar" style="--l:14.3%;--w:28.6%">4 wk lead time</div></div></div>
+      <div class="g-row reveal"><div class="g-name">Transformation &amp; banking<span>BL21(DE3) · colony PCR · glycerol stocks</span></div><div class="g-track"><div class="g-bar" style="--l:42.9%;--w:7.1%"></div></div></div>
+      <div class="g-row reveal"><div class="g-name">96-well induction matrix<span>Opentrons Flex · 15/18/25 °C × IPTG</span></div><div class="g-track"><div class="g-bar" style="--l:50%;--w:14.3%">solubility</div></div></div>
+      <div class="g-row reveal"><div class="g-name">IMAC purification &amp; polish<span>HisTrap · Capto Q · cofactor reload</span></div><div class="g-track"><div class="g-bar" style="--l:64.3%;--w:7.1%"></div></div></div>
+      <div class="g-row reveal"><div class="g-name">Dual-activity kinetics<span>malachite green + fluorescent gel shift</span></div><div class="g-track"><div class="g-bar gate" style="--l:71.4%;--w:14.3%">THE GATE</div></div></div>
+      <div class="g-row reveal"><div class="g-name">Intact mass &amp; conformation<span>BioAccord LC-MS · native cyclic IMS</span></div><div class="g-track"><div class="g-bar" style="--l:85.7%;--w:7.1%"></div></div></div>
+      <div class="g-row reveal"><div class="g-name">Immobilization &amp; flow test<span>SpyCatcher003 beads · 100 cycles</span></div><div class="g-track"><div class="g-bar" style="--l:92.9%;--w:7.1%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISION ============ -->
+<section id="vision" class="band vision">
+  <div class="wrap narrow">
+    <p class="eyebrow reveal">THE VISION</p>
+    <h2 class="reveal">Stop growing DNA. Start writing it.</h2>
+    <p class="body big reveal">If clean, benchtop, aqueous synthesis can produce gene-length, sequence-verified DNA in hours, the six-to-ten-week plasmid step disappears from every mRNA and cell-therapy process that depends on it. The limiting factor for a personalized therapy stops being manufacturing and becomes sequencing the patient.</p>
+    <p class="body reveal">That change compounds. Same-week neoantigen vaccines become plausible. Pandemic countermeasure timelines become a function of design rather than fermentation. Whole-pathway and whole-genome engineering stops being a budgeting exercise. And the cost structure that makes personalized medicine a luxury good — small batches, high touch, months of lead time — is attacked at its root.</p>
+    <p class="body reveal">The paradigm being challenged is the quiet assumption that making DNA requires growing something alive.</p>
+    <blockquote class="reveal">It is worth saying plainly what this is: a design, one computational validation, and a plan. The molecule has not been made. But the reason to publish a proposal before it works is that the argument should survive contact with people who can find the flaw in it.</blockquote>
+    <div class="ethics reveal">
+      <h3>And the part that cuts both ways</h3>
+      <p>A technology whose purpose is to make long DNA faster, cheaper and more accessible is, by construction, one that does the same for hazardous sequences. Today's safeguards lean on gene synthesis being concentrated in a few commercial providers who screen every order. A benchtop writer erodes that chokepoint. The honest position is that screening has to travel with the capability — built into the instrument layer, with know-your-customer verification at the point of enzyme sale — and that building it anyway, while arguing for those obligations, is more defensible than forfeiting the clinical benefit to a capability that several groups are pursuing regardless.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">TriSynth&#8209;82</p>
+        <p class="foot-sub">Design and biomanufacturing of a rigidly linked, trifunctional monomeric pyrophosphatase–TdT biocatalyst for solid-phase enzymatic DNA synthesis.</p>
+      </div>
+      <div>
+        <p class="foot-h">Full documentation</p>
+        <a href="https://pages.htgaa.org/2026b/zarias-arman-aelius-saadatkhah/final-project/index.html">Final project write-up →</a>
+        <a href="https://pages.htgaa.org/2026b/zarias-arman-aelius-saadatkhah/week-02-hw-dna-design/">Week 2 · DNA design →</a>
+        <a href="https://pages.htgaa.org/2026b/zarias-arman-aelius-saadatkhah/">All coursework →</a>
+      </div>
+      <div>
+        <p class="foot-h">Status</p>
+        <p class="foot-sub">Design proposal with one completed in silico validation. No protein expressed; no activity measured. Figures marked <em>projection</em> are first-principles estimates.</p>
+      </div>
+    </div>
+    <p class="foot-legal">HTBAA 2026 · final project. Built as an interactive companion to the written documentation.</p>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/scene.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
