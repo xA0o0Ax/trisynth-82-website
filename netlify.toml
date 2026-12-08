@@ -11,10 +11,13 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# Assets are NOT content-hashed, so they must never be cached as
+# "immutable" -- browsers would hold a stale copy and ignore new deploys.
+# Netlify sends an ETag, so revalidation is cheap.
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/index.html"
